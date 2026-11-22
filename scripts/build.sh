@@ -38,7 +38,7 @@ if (( USER_BG )); then
     "8-graphite-curve.jpg|$LOCAL_SRC/bg8.png:resize"
   )
 else
-  OUT="$PROJECT_DIR/backgrounds"
+  OUT="$THEME_SRC/backgrounds"
   WALLPAPERS=(
     "1-black-ribbons.jpg|$CACHE_SRC/black-ribbons-3840.jpg:copy,$LOCAL_SRC/source/black-ribbons-3840.jpg:copy,$LOCAL_SRC/bg1.avif:convert"
     "5-black-dune.png|$LOCAL_SRC/bg5.avif:convert"

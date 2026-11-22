@@ -15,6 +15,9 @@ done
 
 P="${OMARCHY_PATH:-/usr/share/omarchy}"
 THEME_DIR="$HOME/.config/omarchy/themes/obsidian-veil"
+# The obsidian-veil-extras clone: this script's repository, or (as a hook) the one enable-extras.sh recorded.
+EXTRAS_DIR="$(cat "${XDG_STATE_HOME:-$HOME/.local/state}/obsidian-veil/extras-dir" 2>/dev/null || true)"
+[[ ${0##*/} == 50-obsidian-veil-compat ]] || EXTRAS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 STATE="$HOME/.local/state/omarchy/current"
 problems=()
 ok() { (( QUIET )) || printf '  LULUS  %s\n' "$*"; }
@@ -36,9 +39,10 @@ chk "Yaru-blue (sumber ikon graphite) masih ada"          test -f /usr/share/ico
 chk "Omarchy masih menerapkan icons.theme lewat gsettings"  grep -q 'icons.theme' "$(command -v omarchy-theme-set-gnome)"
 chk "hook Lua extras masih terpasang"                      test -x "$HOME/.config/omarchy/hooks/theme-set.d/50-obsidian-veil-extras"
 chk "tema obsidian-veil masih terpasang"                   test -f "$THEME_DIR/colors.toml"
+chk "repo obsidian-veil-extras masih ada"                  test -f "$EXTRAS_DIR/extras/hyprland-extras.lua"
 
 # Informational: Omarchy changed its VS Code template since vscode-theme.json was rendered.
-want="$(sed -n 's/^vscode-theme.json.tpl=//p' "$THEME_DIR/extras/omarchy-compat.sha256" 2>/dev/null)"
+want="$(sed -n 's/^vscode-theme.json.tpl=//p' "$EXTRAS_DIR/extras/omarchy-compat.sha256" 2>/dev/null)"
 have="$(sha256sum "$P/default/themed/vscode-theme.json.tpl" 2>/dev/null | cut -d' ' -f1)"
 if [[ -n $want && $want != "$have" ]]; then
   (( QUIET )) || echo "  INFO   template VS Code Omarchy berubah; render ulang vscode-theme.json (scripts/build.sh) bila ingin perubahan terbaru"
@@ -60,7 +64,7 @@ if (( ${#problems[@]} )); then
     msg="$(printf '• %s\n' "${problems[@]}")"
     omarchy-notification-send -u normal "Obsidian Veil: cek setelah update" \
       "$msg
-Jalankan ~/.config/omarchy/themes/obsidian-veil/scripts/check-compat.sh. Darurat: omarchy theme set tokyo-night" >/dev/null 2>&1 ||
+Jalankan $EXTRAS_DIR/scripts/check-compat.sh. Darurat: omarchy theme set tokyo-night" >/dev/null 2>&1 ||
       notify-send "Obsidian Veil: cek setelah update" "$msg" >/dev/null 2>&1 || true
   fi
   exit 1

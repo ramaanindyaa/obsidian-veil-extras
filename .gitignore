@@ -1,0 +1,5 @@
+# Temporary files from atomic writes
+.tmp.*
+.vscode.*
+.download.*
+__pycache__/

@@ -68,6 +68,11 @@ if (( DO_HOOK )); then
 fi
 
 if (( DO_HOOK )); then
+  log "Catat lokasi repo extras -> $SB_EXTRAS_POINTER ($PROJECT_DIR)"
+  if (( ! DRY_RUN )); then
+    mkdir -p "$SB_STATE_DIR"
+    printf '%s\n' "$PROJECT_DIR" >"$SB_EXTRAS_POINTER"
+  fi
   "$PROJECT_DIR/scripts/build-icons.sh" "${DRYFLAG[@]}"
 fi
 

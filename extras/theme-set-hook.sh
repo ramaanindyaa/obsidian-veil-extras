@@ -1,8 +1,9 @@
 #!/bin/bash
-# Obsidian Veil theme-set hook (installed by scripts/enable-extras.sh as
+# Obsidian Veil theme-set hook (installed by scripts/enable-extras.sh from the
+# obsidian-veil-extras repository as
 # ~/.config/omarchy/hooks/theme-set.d/50-obsidian-veil-extras).
 # Omarchy drops Lua from git-installed themes; when obsidian-veil is applied
-# this appends the theme's own extras/hyprland-extras.lua to the generated
+# this appends extras/hyprland-extras.lua from that repository to the generated
 # current theme hyprland.lua and reloads Hyprland. Other themes: no-op.
 #
 # Resend wallpapers (not in the repo): fetched in the background when
@@ -18,6 +19,8 @@ USER_BG="$HOME/.config/omarchy/backgrounds/obsidian-veil"
 OV_STATE="${XDG_STATE_HOME:-$HOME/.local/state}/obsidian-veil"
 OV_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/obsidian-veil/wallpapers"
 MANIFEST="$OV_STATE/user-backgrounds.sha256"   # written by scripts/build.sh
+# The obsidian-veil-extras clone (recorded by enable-extras.sh --hook).
+EXTRAS_DIR="$(cat "$OV_STATE/extras-dir" 2>/dev/null || true)"
 RESEND_BG=(2-pilulae.jpg 3-discus.jpg 4-cubus.jpg)   # = build.sh --user-backgrounds
 RESEND_CACHE=(pilulae.jpg discus.jpg cubus.jpg)      # = fetch-wallpaper.sh --resend
 
@@ -50,8 +53,8 @@ cleanup_removed_theme() {
 # Theme applied: fetch + build missing Resend wallpapers, detached so the
 # theme switch is never held up. After a failure, wait an hour before retrying.
 fetch_missing_wallpapers() {
-  local f missing=0 script="$THEME_DIR/scripts/enable-extras.sh"
-  [[ -f $script && ! -e $OV_STATE/no-auto-wallpapers ]] || return 0
+  local f missing=0 script="$EXTRAS_DIR/scripts/enable-extras.sh"
+  [[ -n $EXTRAS_DIR && -d $THEME_DIR && -f $script && ! -e $OV_STATE/no-auto-wallpapers ]] || return 0
   for f in "${RESEND_BG[@]}"; do [[ -f $USER_BG/$f ]] || missing=1; done
   (( missing )) || return 0
   [[ -n $(find "$OV_STATE/auto-wallpapers.failed" -mmin -60 2>/dev/null) ]] && return 0
@@ -65,12 +68,12 @@ fetch_missing_wallpapers() {
 
 cleanup_removed_theme
 [[ ${1:-} == "obsidian-veil" ]] || exit 0
-EXTRAS="$THEME_DIR/extras/hyprland-extras.lua"
+EXTRAS="$EXTRAS_DIR/extras/hyprland-extras.lua"
 CURRENT="$STATE/theme/hyprland.lua"
 MARKER="-- >>> obsidian-veil extras"
 LOCK="${XDG_RUNTIME_DIR:-/tmp}/omarchy-theme-set.lock"
 
-[[ -f $EXTRAS && ! -L $EXTRAS ]] || exit 0
+[[ -n $EXTRAS_DIR && -f $EXTRAS && ! -L $EXTRAS ]] || exit 0
 
 # Omarchy runs theme-set hooks even when a newer switch already replaced this
 # theme (a quick obsidian-veil -> other switch). Take the same lock

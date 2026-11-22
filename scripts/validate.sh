@@ -68,8 +68,8 @@ if (( INSTALLED )); then
   if [[ -d $THEME_TARGET/.git ]]; then
     pass "$THEME_TARGET adalah clone git ($(git -C "$THEME_TARGET" remote get-url origin))"
     clean_theme_clone "$THEME_TARGET" && pass "clone bersih" || fail "clone berisi perubahan"
-    if [[ -d $PROJECT_DIR/.git && $PROJECT_DIR != "$THEME_TARGET" ]]; then
-      a="$(git -C "$THEME_TARGET" rev-parse HEAD)"; b="$(git -C "$PROJECT_DIR" rev-parse HEAD)"
+    if [[ -d $THEME_SRC/.git && $THEME_SRC != "$THEME_TARGET" ]]; then
+      a="$(git -C "$THEME_TARGET" rev-parse HEAD)"; b="$(git -C "$THEME_SRC" rev-parse HEAD)"
       [[ $a == "$b" ]] && pass "commit terpasang = commit proyek (${a:0:7})" || info "commit terpasang ${a:0:7} ≠ proyek ${b:0:7}"
     fi
   else

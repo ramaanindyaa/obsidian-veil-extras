@@ -63,6 +63,7 @@ if [[ -f $HOOK_TARGET ]]; then
   if cmp -s "$HOOK_TARGET" "$PROJECT_DIR/extras/theme-set-hook.sh" || grep -q 'Obsidian Veil theme-set hook' "$HOOK_TARGET"; then
     log "Hapus hook $HOOK_TARGET"
     run rm -f -- "$HOOK_TARGET"
+    run rm -f -- "$SB_EXTRAS_POINTER"
   else
     warn "$HOOK_TARGET bukan hook Obsidian Veil; dibiarkan."
   fi

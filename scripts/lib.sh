@@ -5,8 +5,9 @@ set -Eeuo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 THEME_SLUG="obsidian-veil"
-# The repository root is the Omarchy theme (what `omarchy theme install` clones).
-THEME_SRC="$PROJECT_DIR"
+# This repository holds only the optional tools. The theme itself lives in its
+# own repository (what `omarchy theme install` clones); by default the tools act
+# on that installed clone. Point OV_THEME_SRC at a working copy to develop it.
 DEFAULT_REPO_URL="https://github.com/ramaanindyaa/omarchy-obsidian-veil-theme.git"
 
 SB_STATE_ROOT="${XDG_STATE_HOME:-$HOME/.local/state}"
@@ -17,6 +18,7 @@ OMARCHY_USER_THEMES="$HOME/.config/omarchy/themes"
 OMARCHY_CURRENT="$HOME/.local/state/omarchy/current"
 OMARCHY_HOOK_DIR="$HOME/.config/omarchy/hooks/theme-set.d"
 THEME_TARGET="$OMARCHY_USER_THEMES/$THEME_SLUG"
+THEME_SRC="${OV_THEME_SRC:-$THEME_TARGET}"
 USER_BACKGROUNDS="$HOME/.config/omarchy/backgrounds/$THEME_SLUG"
 HOOK_NAME="50-obsidian-veil-extras"
 HOOK_TARGET="$OMARCHY_HOOK_DIR/$HOOK_NAME"
@@ -29,6 +31,8 @@ POSTBOOT_HOOK_TARGET="$HOME/.config/omarchy/hooks/post-boot.d/50-obsidian-veil-c
 SB_STATE_DIR="$SB_STATE_ROOT/obsidian-veil"
 SB_BACKUP_ROOT="$SB_STATE_DIR/backups"
 SB_FIRST_BACKUP_LINK="$SB_STATE_DIR/pre-install"
+# Where the installed hooks find this repository (written by enable-extras.sh --hook).
+SB_EXTRAS_POINTER="$SB_STATE_DIR/extras-dir"
 SB_WALLPAPER_CACHE="$SB_CACHE_ROOT/obsidian-veil/wallpapers"
 # Original wallpapers supplied by the user (outside the repo, never committed).
 SB_ORIGINALS_DIR="${SB_ORIGINALS_DIR:-$HOME/Pictures/obsidian-veil}"

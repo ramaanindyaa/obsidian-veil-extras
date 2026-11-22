@@ -6,9 +6,9 @@
 #   4. Resend wallpapers + typography (scripts/enable-extras.sh)
 #   5. Black Ribbons as the initial wallpaper, error check, auto-rollback
 #
-# Usage: install.sh [--local] [--url <git-url>] [--no-extras] [--dry-run]
-#   --local      clone from this working copy (file://; committed HEAD only)
-#   --url        clone from another URL (default: this repo's origin, else GitHub)
+# Usage: install.sh [--local <dir>] [--url <git-url>] [--no-extras] [--dry-run]
+#   --local      clone the theme from a local working copy (file://; committed HEAD only)
+#   --url        clone the theme from another URL (default: the theme repo on GitHub)
 #   --no-extras  skip wallpapers and typography (the hook is always installed)
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
@@ -20,15 +20,12 @@ URL="" EXTRAS=1
 args=("$@")
 for i in "${!args[@]}"; do
   case "${args[$i]}" in
-    --local) URL="file://$PROJECT_DIR" ;;
+    --local) URL="file://$(cd "${args[$((i + 1))]:-}" && pwd -P)" || die "--local butuh folder tema" ;;
     --url) URL="${args[$((i + 1))]:-}" ;;
     --no-extras) EXTRAS=0 ;;
   esac
 done
-if [[ -z $URL ]]; then
-  URL="$(git -C "$PROJECT_DIR" remote get-url origin 2>/dev/null || true)"
-  [[ -n $URL ]] || URL="$DEFAULT_REPO_URL"
-fi
+[[ -n $URL ]] || URL="$DEFAULT_REPO_URL"
 [[ $(basename -- "${URL%/}" .git | sed -E 's/^omarchy-//; s/-theme$//') == "$THEME_SLUG" ]] ||
   die "URL $URL tidak menghasilkan nama tema '$THEME_SLUG' di omarchy theme install."
 
