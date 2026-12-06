@@ -35,8 +35,8 @@ for s in bar popups tooltip notifications launcher menu; do
 done
 chk "shell membaca OMARCHY_MENU_FONT"                     grep -q 'OMARCHY_MENU_FONT' "$P/shell/Commons/Style.qml"
 chk "VS Code memakai vscode-theme.json tema"               grep -q 'vscode-theme.json' "$(command -v omarchy-theme-set-vscode)"
-chk "Yaru-blue (sumber ikon graphite) masih ada"          test -f /usr/share/icons/Yaru-blue/index.theme
-chk "Omarchy masih menerapkan icons.theme lewat gsettings"  grep -q 'icons.theme' "$(command -v omarchy-theme-set-gnome)"
+chk "Omarchy memakai ikon Adwaita untuk semua tema"        grep -q 'icon-theme "Adwaita"' "$(command -v omarchy-theme-set-gnome)"
+chk "boot splash & login mengambil warna dari colors.toml"  test -x "$(command -v omarchy-theme-set-splash)"
 chk "hook Lua extras masih terpasang"                      test -x "$HOME/.config/omarchy/hooks/theme-set.d/50-obsidian-veil-extras"
 chk "tema obsidian-veil masih terpasang"                   test -f "$THEME_DIR/colors.toml"
 chk "repo obsidian-veil-extras masih ada"                  test -f "$EXTRAS_DIR/extras/hyprland-extras.lua"
@@ -50,7 +50,7 @@ fi
 
 if [[ $(cat "$STATE/theme.name" 2>/dev/null) == obsidian-veil ]]; then
   (( QUIET )) || echo ":: Sesi aktif (Obsidian Veil)"
-  chk "ikon graphite aktif"                                  test "$(gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null)" = "'ObsidianVeil-Graphite'"
+  chk "ikon Adwaita aktif"                                   test "$(gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null)" = "'Adwaita'"
   chk "extras Lua aktif di tema aktif"                      grep -qF -- '-- >>> obsidian-veil extras' "$STATE/theme/hyprland.lua"
   if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]] && command -v hyprctl >/dev/null; then
     chk "hyprctl configerrors kosong"                        test -z "$(hyprctl configerrors 2>/dev/null | sed '/^\s*$/d')"

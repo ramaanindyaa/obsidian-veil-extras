@@ -4,8 +4,9 @@
 #   ~/.config/omarchy/themes/obsidian-veil/scripts/enable-extras.sh --all
 #
 #   --hook        theme-set hook: Hyprland decoration (1 px border, 5 px corners,
-#                 120-180 ms motion, solid terminals), IBM Plex Sans menu font and
-#                 graphite folder icons (scripts/build-icons.sh)
+#                 120-180 ms motion, solid terminals and Files), IBM Plex Sans
+#                 menu font. Also removes the retired graphite icons (Omarchy 4.6
+#                 uses Adwaita for every theme)
 #   --wallpapers  download the Resend wallpapers (not in the repo) into
 #                 ~/.config/omarchy/backgrounds/obsidian-veil/ (once the hook is
 #                 installed it also does this automatically on theme set and
@@ -73,7 +74,16 @@ if (( DO_HOOK )); then
     mkdir -p "$SB_STATE_DIR"
     printf '%s\n' "$PROJECT_DIR" >"$SB_EXTRAS_POINTER"
   fi
-  "$PROJECT_DIR/scripts/build-icons.sh" "${DRYFLAG[@]}"
+  # Retired with Omarchy 4.6 (Yaru is gone; every theme uses Adwaita).
+  if [[ -f $ICON_TARGET/.obsidian-veil ]]; then
+    log "Hapus ikon lama $ICON_TARGET (diganti Adwaita sejak Omarchy 4.6)"
+    if (( ! DRY_RUN )); then
+      if [[ $(gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null) == "'$ICON_THEME_NAME'" ]]; then
+        gsettings set org.gnome.desktop.interface icon-theme "Adwaita" 2>/dev/null || true
+      fi
+      rm -rf -- "$ICON_TARGET"
+    fi
+  fi
 fi
 
 if (( DO_COMPAT )); then

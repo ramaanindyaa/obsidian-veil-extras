@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Build generated assets.
 #   (default)            repository files: backgrounds/1-black-ribbons.jpg,
-#                        backgrounds/5-black-dune.png, vscode-theme.json
+#                        backgrounds/5-black-dune.jpg, vscode-theme.json
 #                        (rendered from Omarchy's own template + overrides).
 #                        Development only: needs the local originals.
 #   --user-backgrounds   Resend wallpapers + local-only 6..8 ->
 #                        ~/.config/omarchy/backgrounds/obsidian-veil/
 #                        (Omarchy's per-theme user background folder; never the repo)
 # Derivatives are at most 3840x2160, no crop for 16:9, no upscaling, no hue
-# changes. AVIF is converted because Omarchy 4.5 only lists
+# changes. AVIF is converted because Omarchy only lists
 # jpg/jpeg/png/gif/bmp/webp backgrounds.
 # Usage: build.sh [--user-backgrounds] [--dry-run]
 
@@ -41,7 +41,7 @@ else
   OUT="$THEME_SRC/backgrounds"
   WALLPAPERS=(
     "1-black-ribbons.jpg|$CACHE_SRC/black-ribbons-3840.jpg:copy,$LOCAL_SRC/source/black-ribbons-3840.jpg:copy,$LOCAL_SRC/bg1.avif:convert"
-    "5-black-dune.png|$LOCAL_SRC/bg5.avif:convert"
+    "5-black-dune.jpg|$CACHE_SRC/black-dune-6000.jpg:resize,$LOCAL_SRC/source/black-dune-6000.jpg:resize"
   )
 fi
 

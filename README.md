@@ -18,7 +18,7 @@ The first command installs and applies the core theme (colours, bar, menus, noti
 
 | Option | What it does |
 | --- | --- |
-| `--hook` | Official Omarchy `theme-set` hook: 1 px borders, 5 px corners, 120–180 ms animations, solid terminals and Nautilus, IBM Plex Sans menu font, graphite folder icons |
+| `--hook` | Official Omarchy `theme-set` hook: 1 px borders, 5 px corners, 120–180 ms animations, solid terminals and Files, IBM Plex Sans menu font. Removes the retired graphite folder icons (Omarchy 4.6 uses Adwaita for every theme) |
 | `--wallpapers` | Downloads Pilulae, Discus and Cubus (Resend) into `~/.config/omarchy/backgrounds/obsidian-veil/` |
 | `--typography` | VS Code and foot fonts (see below), with a backup |
 | `--all` | All of the above (default) |
@@ -58,7 +58,7 @@ On a new machine the hook does not exist until `enable-extras.sh` has run once; 
 ## Tools
 
 - `apply.sh`: apply the theme with an error check.
-- `validate.sh [--installed]`: static checks of the theme files and, with `--installed`, of the installed theme, hooks and icons.
+- `validate.sh [--installed]`: static checks of the theme files and, with `--installed`, of the installed theme and hooks.
 - `build.sh`: re-render `vscode-theme.json` and the wallpapers. It writes into the installed theme by default; set `OV_THEME_SRC` to a working copy of the theme repository when developing it.
 
 To add your own wallpaper: put the original in `~/Pictures/obsidian-veil/` (or set `SB_ORIGINALS_DIR`), add one line to the `WALLPAPERS` list in `build.sh`, then run `build.sh`.
@@ -107,7 +107,7 @@ Manual emergency fallback: `omarchy theme set tokyo-night`.
 | By | Path |
 | --- | --- |
 | `omarchy theme install` | `~/.config/omarchy/themes/obsidian-veil/` (git clone) |
-| `enable-extras.sh` | `~/.local/share/icons/ObsidianVeil-Graphite/`, `~/.config/omarchy/hooks/theme-set.d/50-obsidian-veil-extras`, `~/.config/omarchy/hooks/post-boot.d/50-obsidian-veil-cleanup`, `~/.config/omarchy/backgrounds/obsidian-veil/`, `~/.cache/obsidian-veil/wallpapers/` |
+| `enable-extras.sh` | `~/.config/omarchy/hooks/theme-set.d/50-obsidian-veil-extras`, `~/.config/omarchy/hooks/post-boot.d/50-obsidian-veil-cleanup`, `~/.config/omarchy/backgrounds/obsidian-veil/`, `~/.cache/obsidian-veil/wallpapers/` |
 | `typography.sh` | 7 font keys in `~/.config/Code/User/settings.json`, the `font=` line in `~/.config/foot/foot.ini` |
 | project scripts | `~/.local/state/obsidian-veil/` (backups with mode 700, manifests) |
 | `omarchy theme set` (official) | `~/.local/state/omarchy/current/*`, VS Code `colorTheme` + `~/.vscode/extensions/omarchy-theme/`, `~/.claude/themes/omarchy.json`, gsettings, Brave colour policy, Obsidian/fcitx5 themes |

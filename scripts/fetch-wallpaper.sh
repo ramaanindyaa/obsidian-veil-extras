@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Download wallpaper originals as image data only (nothing is executed) into
 # ~/.cache/obsidian-veil/wallpapers/ (outside the repository).
-#   (default)  Black Ribbons 3840 px (Unsplash, Andrew Kliatskyi) — source of
-#              the committed backgrounds/1-black-ribbons.jpg
+#   (default)  Black Ribbons 3840 px (Unsplash, Andrew Kliatskyi) and Black
+#              Dune 6000 px (Unsplash) — sources of the committed
+#              backgrounds/1-black-ribbons.jpg and 5-black-dune.jpg
 #   --resend   Pilulae, Discus, Cubus (Raphael Fagundes for Resend); not in the
 #              repository because their redistribution terms are unclear
 #   --all      both
@@ -23,7 +24,10 @@ done
 
 DEST_DIR="$SB_WALLPAPER_CACHE"
 WALLS=()
-(( RIBBONS )) && WALLS+=("black-ribbons-3840.jpg|https://images.unsplash.com/photo-1678366633407-7f49da199a42?auto=format&fit=max&w=3840&q=90")
+(( RIBBONS )) && WALLS+=(
+  "black-ribbons-3840.jpg|https://images.unsplash.com/photo-1678366633407-7f49da199a42?auto=format&fit=max&w=3840&q=90"
+  "black-dune-6000.jpg|https://unsplash.com/photos/kz63JaDm9V4/download?force=true"
+)
 (( RESEND )) && WALLS+=(
   "pilulae.jpg|https://cdn.resend.com/wallpapers/7-a.jpg"
   "discus.jpg|https://cdn.resend.com/wallpapers/2-a.jpg"

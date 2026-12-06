@@ -69,4 +69,4 @@ hl.env("OMARCHY_MENU_FONT", "IBM Plex Sans")
 -- Solid terminals and file manager: Omarchy's default 0.985/0.96 opacity
 -- fades text on inactive windows. The Glassy toggle loads later and still wins.
 o.transparent_window({ tag = "terminal" }, "1.0 1.0")
-o.transparent_window("org\\.gnome\\.Nautilus", "1.0 1.0")
+o.transparent_window("(org\\.gnome\\.Nautilus|folio)", "1.0 1.0")

@@ -18,7 +18,7 @@ Perintah pertama memasang tampilan inti dan langsung menerapkannya. `enable-extr
 
 | Opsi | Isi |
 | --- | --- |
-| `--hook` | Hook `theme-set` resmi Omarchy: border 1 px, sudut 5 px, animasi 120–180 ms, terminal & Nautilus solid, font menu IBM Plex Sans, ikon folder graphite |
+| `--hook` | Hook `theme-set` resmi Omarchy: border 1 px, sudut 5 px, animasi 120–180 ms, terminal & Files solid, font menu IBM Plex Sans. Menghapus ikon folder graphite lama (Omarchy 4.6 memakai Adwaita untuk semua tema) |
 | `--wallpapers` | Mengunduh Pilulae, Discus, Cubus (Resend) ke `~/.config/omarchy/backgrounds/obsidian-veil/` |
 | `--typography` | Font VS Code & foot (lihat bawah), dengan backup |
 | `--all` | Semuanya (default) |
@@ -58,7 +58,7 @@ Opsi: `--local <folder>` (clone tema dari working copy lokal), `--url <git-url>`
 ## Alat
 
 - `apply.sh`: menerapkan tema dengan cek error.
-- `validate.sh [--installed]`: cek statis file tema dan, dengan `--installed`, tema, hook, dan ikon yang terpasang.
+- `validate.sh [--installed]`: cek statis file tema dan, dengan `--installed`, tema dan hook yang terpasang.
 - `build.sh`: merender ulang `vscode-theme.json` dan wallpaper. Secara default menulis ke tema yang terpasang; set `OV_THEME_SRC` ke working copy repo tema saat mengembangkannya.
 
 Menambah wallpaper baru: taruh file asli di `~/Pictures/obsidian-veil/`, tambahkan satu baris di daftar `WALLPAPERS` pada `build.sh`, lalu jalankan `build.sh`. Hasilnya masuk ke `backgrounds/`.
@@ -111,7 +111,7 @@ Rollback darurat manual: `omarchy theme set tokyo-night`.
 | Oleh | Path |
 | --- | --- |
 | `omarchy theme install` | `~/.config/omarchy/themes/obsidian-veil/` (clone git) |
-| `enable-extras.sh` | `~/.local/share/icons/ObsidianVeil-Graphite/`, `~/.config/omarchy/hooks/theme-set.d/50-obsidian-veil-extras`, `~/.config/omarchy/backgrounds/obsidian-veil/`, `~/.cache/obsidian-veil/wallpapers/` |
+| `enable-extras.sh` | `~/.config/omarchy/hooks/theme-set.d/50-obsidian-veil-extras`, `~/.config/omarchy/backgrounds/obsidian-veil/`, `~/.cache/obsidian-veil/wallpapers/` |
 | `typography.sh` | 7 key font di `~/.config/Code/User/settings.json`, baris `font=` di `~/.config/foot/foot.ini` |
 | skrip proyek | `~/.local/state/obsidian-veil/` (backup mode 700, manifest) |
 | `omarchy theme set` (resmi) | `~/.local/state/omarchy/current/*`, `colorTheme` VS Code + `~/.vscode/extensions/omarchy-theme/`, `~/.claude/themes/omarchy.json`, gsettings, kebijakan warna Brave, tema Obsidian/fcitx5 |
