@@ -84,5 +84,5 @@ clean_theme_clone() {
   local dir="$1"
   [[ -d $dir/.git && ! -L $dir ]] || return 1
   [[ -z $(git -C "$dir" status --porcelain --untracked-files=all 2>/dev/null) ]] || return 1
-  git -C "$dir" ls-files --error-unmatch colors.toml extras/theme-set-hook.sh >/dev/null 2>&1
+  git -C "$dir" ls-files --error-unmatch colors.toml >/dev/null 2>&1
 }
