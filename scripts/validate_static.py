@@ -25,7 +25,8 @@ def fail(msg):
     print(f"  GAGAL  {msg}")
 
 
-# Keys omarchy-theme-color (Omarchy 4.5) reads or derives.
+# Keys Omarchy 4.6 reads from colors.toml: omarchy-theme-color, the app icon
+# templates (icon_*) and the boot splash (splash_*, optional).
 KNOWN = {
     "mode", "theme_type", "accent", "selection", "selection_background",
     "selection_foreground", "muted", "background", "dark_background",
@@ -34,13 +35,15 @@ KNOWN = {
     "cyan", "blue", "magenta", "purple", "brown", "bright_red", "bright_yellow",
     "bright_green", "bright_cyan", "bright_blue", "bright_magenta",
     "bright_purple", "hyprland_active_border", "hyprland_inactive_border",
+    "icon_main", "icon_main_end", "icon_mark",
+    "splash_background", "splash_foreground", "splash_accent", "splash_error",
 }
 
 print("colors.toml")
 colors = tomllib.loads((theme / "colors.toml").read_text())
 ok("parse tomllib")
 unknown = sorted(set(colors) - KNOWN)
-fail(f"key tidak dikenal: {unknown}") if unknown else ok("semua key dibaca Omarchy 4.5")
+fail(f"key tidak dikenal: {unknown}") if unknown else ok("semua key dibaca Omarchy 4.6")
 bad = [k for k, v in colors.items() if k != "mode" and not HEX.match(v)]
 fail(f"hex tidak valid: {bad}") if bad else ok(f"{len(colors) - 1} nilai hex valid")
 
